@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6N6KHDDNJQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6N6KHDDNJQ');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>가방 요정 스티커북</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=IBM+Plex+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --main-font: 'Dongle', sans-serif;
+            --gothic-font: 'IBM Plex Sans KR', sans-serif;
+            --color-light-green: #E2F9CF;
+            --color-sage-green: #75A47F;
+            --color-slate-blue: #90A4C4;
+            --color-muted-pink: #EC9EC0;
+            --color-cream: #FAF7F2;
+            --bag-scale: 1.0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #E2E8F0;
+            background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--main-font);
+            color: #4a453e;
+        }
+
+        #app-shell {
+            width: 100%;
+            max-width: 430px;
+            height: 100dvh;
+            background-color: var(--color-cream);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            touch-action: none;
+            overscroll-behavior: none;
+        }
+
+        @media (min-width: 640px) {
+            #app-shell {
+                height: 92vh;
+                border-radius: 36px;
+                border: 8px solid #ffffff;
+            }
+        }
+
+        .gothic-text, button, p, span:not(.emoji), input {
+            font-family: var(--gothic-font);
+        }
+
+        .dongle-title, h1, h2, h3, #status-label, #res-label, .dongle-font {
+            font-family: var(--main-font);
+            line-height: 0.9;
+        }
+
+        .notebook-canvas {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(#f3ece1 1px, transparent 1px),
+                linear-gradient(90deg, #f3ece1 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .diary-title {
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .washi-tape {
+            background-color: var(--color-light-green);
+            opacity: 0.85;
+            transform: rotate(-1.5deg);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.03);
+            border-left: 2px dashed rgba(255,255,255,0.5);
+            border-right: 2px dashed rgba(255,255,255,0.5);
+        }
+
+        .sticker-die-cut {
+            filter: drop-shadow(2px 0px 0px #ffffff)
+                    drop-shadow(-2px 0px 0px #ffffff)
+                    drop-shadow(0px 2px 0px #ffffff)
+                    drop-shadow(0px -2px 0px #ffffff)
+                    drop-shadow(1.5px 1.5px 0px #ffffff)
+                    drop-shadow(-1.5px -1.5px 0px #ffffff)
+                    drop-shadow(1.5px -1.5px 0px #ffffff)
+                    drop-shadow(-1.5px 1.5px 0px #ffffff)
+                    drop-shadow(0px 5px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        .sticker-label {
+            margin-top: 5px;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(2.5px);
+            color: white;
+            padding: 2.5px 7px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-family: var(--gothic-font);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .custom-scrollbar-x::-webkit-scrollbar { height: 6px; }
+        .custom-scrollbar-x::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .animate-float { animation: floating 4s infinite ease-in-out; }
+
+        @keyframes jiggle-bag {
+            0% { transform: scale(var(--bag-scale)) rotate(0deg); }
+            12% { transform: scale(calc(var(--bag-scale) * 1.25), calc(var(--bag-scale) * 0.75)) rotate(-6deg); }
+            30% { transform: scale(calc(var(--bag-scale) * 0.82), calc(var(--bag-scale) * 1.18)) rotate(5deg); }
+            48% { transform: scale(calc(var(--bag-scale) * 1.12), calc(var(--bag-scale) * 0.9)) rotate(-3deg); }
+            68% { transform: scale(calc(var(--bag-scale) * 0.94), calc(var(--bag-scale) * 1.06)) rotate(1deg); }
+            85% { transform: scale(calc(var(--bag-scale) * 1.02), calc(var(--bag-scale) * 0.98)) rotate(0deg); }
+            100% { transform: scale(var(--bag-scale)) rotate(0deg); }
+        }
+        .bag-jiggle { animation: jiggle-bag 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) forwards; }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        
+        .page-transition { transition: opacity 0.3s ease, transform 0.3s ease; }
+
+        @keyframes app-jiggle {
+            0% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+            100% { transform: rotate(-2deg); }
+        }
+        .edit-jiggle { animation: app-jiggle 0.3s infinite; }
+
+        .calendar-grid-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .draggable-sticker {
+            position: absolute;
+            user-select: none;
+            touch-action: none;
+            cursor: grab;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 30;
+        }
+        .draggable-sticker:active { cursor: grabbing; z-index: 50; }
+        .draggable-sticker.dragging { opacity: 0.95; transform: scale(1.15) !important; }
+
+        .ghost-sticker {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-shell">
+
+        <!-- 1. 랜딩 페이지 (입력창 슬림화) -->
+        <div id="landing-page" class="absolute inset-0 z-[200] bg-[#FAF7F2] flex flex-col items-center justify-center p-8 text-center page-transition">
+            <div class="mb-4 animate-float">
+                <div class="text-[100px] leading-none mb-2 select-none">🧚</div>
+                <div class="inline-block bg-[#E2F9CF] text-[#75A47F] px-4 py-1 rounded-full font-bold text-sm tracking-widest uppercase gothic-text">My Bag Fairy</div>
+            </div>
+            <h1 class="text-6xl font-bold italic mb-6 leading-none dongle-title">가방 요정<br><span class="text-[#90A4C4] underline decoration-[#EC9EC0] decoration-4">기록장</span></h1>
+            
+            <div class="w-full max-w-xs space-y-3 mb-8 flex flex-col items-center">
+                <input type="text" id="username-input" placeholder="나만의 닉네임" maxlength="10" 
+                       class="w-full px-5 py-3 bg-white border-2 border-[#E2F9CF] rounded-xl text-center font-bold text-base focus:outline-none focus:border-[#90A4C4] transition-all shadow-inner gothic-text">
+                <input type="password" id="pin-input" placeholder="비밀번호 4자리 (숫자)" maxlength="4" pattern="[0-9]*" inputmode="numeric"
+                       class="w-full px-5 py-3 bg-white border-2 border-[#E2F9CF] rounded-xl text-center font-bold text-base tracking-widest focus:outline-none focus:border-[#90A4C4] transition-all shadow-inner gothic-text">
+            </div>
+
+            <button id="start-btn" onclick="saveUserAndNext()" class="w-full max-w-xs py-4 bg-[#90A4C4] hover:bg-[#75A47F] text-white rounded-[30px] font-bold text-xl shadow-lg active:scale-95 transition-all dongle-title tracking-wider flex items-center justify-center gap-2">
+                <span>오늘의 가방 싸러가기 ✨</span>
+            </button>
+        </div>
+
+        <!-- 2. 캘린더 아카이브 페이지 -->
+        <div id="calendar-view" class="absolute inset-0 z-[150] bg-[#FAF7F2] flex flex-col page-transition hidden">
+            <header class="p-6 flex justify-between items-center shrink-0">
+                <div>
+                    <span id="user-welcome-title" class="text-[#75A47F] font-bold text-xs tracking-wider gothic-text">안녕하세요!</span>
+                    <h2 class="text-4xl font-bold italic text-slate-900 leading-none dongle-title">나의 요정 달력</h2>
+                </div>
+                
+                <button onclick="backToMainApp()" class="p-2.5 bg-white border border-slate-100 rounded-xl text-[#90A4C4] shadow-sm active:scale-95 transition-all flex items-center justify-center" title="홈으로">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="flex-1 bg-white mx-4 mb-8 rounded-[35px] border-4 border-white shadow-xl p-5 flex flex-col overflow-hidden">
+                <div class="flex justify-between items-center mb-6 px-2 shrink-0">
+                    <button onclick="prevMonth()" class="text-2xl font-bold p-2 text-[#75A47F]">&lt;</button>
+                    <h3 id="calendar-month-year" class="text-4xl font-bold text-slate-800 dongle-title">2026년 5월</h3>
+                    <button onclick="nextMonth()" class="text-2xl font-bold p-2 text-[#75A47F]">&gt;</button>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center font-bold text-slate-300 text-xs mb-4 uppercase tracking-wider gothic-text">
+                    <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+                </div>
+                <div id="calendar-days" class="grid grid-cols-7 gap-2 flex-1 overflow-y-auto custom-scrollbar content-start"></div>
+            </div>
+        </div>
+
+        <!-- 3. 메인 가방 구성 페이지 (홈 화면) -->
+        <div id="main-app" class="absolute inset-0 opacity-0 pointer-events-none page-transition transform translate-y-10 hidden flex flex-col overflow-hidden">
+            <header class="p-4 flex justify-between items-start z-10 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="flex flex-col ml-1">
+                        <span id="editor-date-title" class="text-[#75A47F] font-bold text-[10px] tracking-widest gothic-text">2026.05.22</span>
+                        <h1 class="diary-title font-bold italic text-slate-900 dongle-title">오늘의 가방 기록</h1>
+                    </div>
+                </div>
+                
+                <button onclick="goToCalendar()" class="p-2.5 bg-white border border-slate-100 rounded-xl text-[#90A4C4] shadow-sm active:scale-95 transition-all flex items-center justify-center" title="달력 보기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </button>
+            </header>
+
+            <main id="drop-zone" class="h-[35vh] min-h-[250px] notebook-canvas relative mx-4 rounded-[28px] border-4 border-white shadow-md overflow-hidden touch-none shrink-0">
+                <div id="empty-msg" class="absolute inset-0 flex flex-col items-center justify-center opacity-25 pointer-events-none z-10">
+                    <p class="text-xl font-bold italic text-gray-400 dongle-title">아래 주머니에서 물건을 꺼내주세요!</p>
+                </div>
+                
+                <div id="interactive-backpack-wrap" class="absolute inset-0 flex items-center justify-center pointer-events-none transition-all duration-300 origin-center">
+                    <svg id="interactive-backpack" class="text-indigo-400/25 w-40 h-40 transition-colors drop-shadow-[0_12px_24px_rgba(0,0,0,0.08)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M38 20 C38 12, 62 12, 62 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M30 24 C20 30, 20 70, 30 80 M70 24 C80 30, 80 70, 70 80" stroke="currentColor" stroke-width="6" opacity="0.3" stroke-linecap="round"/>
+                        <path d="M26 32 C26 18, 74 18, 74 32 C74 48, 72 82, 68 86 C64 90, 36 90, 32 86 C28 82, 26 48, 26 32 Z" fill="currentColor"/>
+                        <path d="M26 32 C26 18, 74 18, 74 32 C74 42, 66 50, 50 50 C34 50, 26 42, 26 32 Z" fill="#ffffff" opacity="0.1"/>
+                        <path d="M32 58 C32 52, 68 52, 68 58 C68 70, 66 84, 62 86 C58 88, 42 88, 38 86 C34 84, 32 70, 32 58 Z" fill="currentColor" filter="brightness(0.9)"/>
+                        <path d="M32 58 L68 58" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.8"/>
+                        <rect x="38" y="38" width="6" height="15" rx="1.5" fill="#5c554e" opacity="0.4"/>
+                        <rect x="56" y="38" width="6" height="15" rx="1.5" fill="#5c554e" opacity="0.4"/>
+                        <g id="bag-sweat" class="opacity-0 transition-opacity duration-300">
+                            <path d="M64 56 Q66 59, 64 62 Q62 59, 64 56" fill="#60a5fa" opacity="0.8"/>
+                            <path d="M36 61 Q38 64, 36 67 Q34 64, 36 61" fill="#60a5fa" opacity="0.8"/>
+                        </g>
+                        <g id="bag-face">
+                            <path d="M43 68 Q45 65 47 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <path d="M53 68 Q55 65 57 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <path d="M48 71 Q50 74 52 71" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div id="sticker-container" class="absolute inset-0 z-20"></div>
+
+                <!-- 💡 텍스트형태로 확 바꾼 상태 알리미 디자인 -->
+                <div class="absolute top-4 left-5 z-30 pointer-events-none">
+                    <div class="flex items-center gap-2 transition-all duration-300 drop-shadow-md">
+                        <span id="status-emoji" class="text-4xl">🧚</span>
+                        <span id="status-label" class="text-xl font-black text-slate-800 gothic-text tracking-tight" style="text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.9), 0px 0px 2px rgba(255, 255, 255, 1);">가뿐한 출발</span>
+                    </div>
+                </div>
+
+                <!-- 💡 새로고침 아이콘으로 교체 후 우측 상단으로 이동 -->
+                <div class="absolute top-4 right-4 z-30 pointer-events-auto">
+                    <button onclick="clearAllItems()" class="bg-white/90 backdrop-blur-md hover:bg-slate-100 text-slate-600 p-2.5 rounded-full shadow-md active:scale-95 transition-all border border-slate-200 flex items-center justify-center" title="새로고침(모두 비우기)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="absolute bottom-4 right-4 z-30 pointer-events-auto">
+                    <button onclick="saveDiaryAndAnalyze()" class="bg-[#90A4C4] hover:bg-[#75A47F] text-white px-6 py-3 rounded-2xl font-bold text-xl shadow-[0_4px_10px_rgba(144,164,196,0.4)] active:scale-95 transition-all dongle-title border-2 border-white/85">
+                        진단하기 🧚
+                    </button>
+                </div>
+            </main>
+
+            <div class="flex-1 bg-white mx-4 mt-3 mb-4 rounded-[28px] border-4 border-white shadow-lg p-3 flex flex-col overflow-hidden relative">
+                <div class="flex gap-1 bg-slate-100 p-1 rounded-xl mb-2 shrink-0">
+                    <button onclick="switchTab('school')" id="tab-school" class="flex-1 py-1.5 rounded-lg font-bold text-xs bg-white shadow-sm text-[#90A4C4] transition-all gothic-text">SCHOOL</button>
+                    <button onclick="switchTab('daily')" id="tab-daily" class="flex-1 py-1.5 rounded-lg font-bold text-xs text-slate-400 transition-all gothic-text">DAILY</button>
+                    <button onclick="switchTab('custom')" id="tab-custom" class="flex-1 py-1.5 rounded-lg font-bold text-xs text-slate-400 transition-all gothic-text">MY</button>
+                </div>
+
+                <div class="relative flex-1 w-full overflow-hidden flex flex-col pt-1">
+                    <div id="sticker-list" class="flex-1 grid grid-rows-2 grid-flow-col gap-x-4 gap-y-3 overflow-x-auto custom-scrollbar-x pb-3 px-1 content-start"></div>
+                    
+                    <button id="edit-mode-btn" onclick="toggleEditMode()" class="hidden absolute bottom-3 right-1 w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-lg text-slate-500 transition-all active:scale-95 z-40">
+                        <svg id="icon-pencil" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        <svg id="icon-check" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="hidden text-green-600"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                </div>
+
+                <div id="custom-upload-area" class="hidden shrink-0 flex gap-2 pt-2 border-t border-slate-100">
+                    <label class="flex-1 flex flex-col items-center justify-center h-14 border border-dashed border-[#90A4C4] rounded-xl bg-blue-50/20 active:bg-blue-100 cursor-pointer transition-colors">
+                        <input type="file" class="hidden" accept="image/*" capture="environment" onchange="handleCustomUpload(event)">
+                        <span class="text-lg mb-0.5">📸</span>
+                        <p class="text-[10px] font-bold text-[#90A4C4] gothic-text">카메라</p>
+                    </label>
+                    <label class="flex-1 flex flex-col items-center justify-center h-14 border border-dashed border-slate-200 rounded-xl bg-slate-50 active:bg-slate-100 cursor-pointer transition-colors">
+                        <input type="file" class="hidden" accept="image/*" onchange="handleCustomUpload(event)">
+                        <span class="text-lg mb-0.5 opacity-80">🖼️</span>
+                        <p class="text-[10px] font-bold text-slate-400 gothic-text">갤러리</p>
+                    </label>
+                </div>
+                
+                <div id="upload-loading" class="hidden mt-2 items-center justify-center h-14 w-full bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <div class="animate-spin rounded-full h-4 w-4 border-2 border-[#90A4C4] border-t-transparent"></div>
+                    <span class="ml-2 text-[10px] font-bold text-slate-400 gothic-text">AI 배경 지우는 중... ✂️</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="day-detail-modal" class="absolute inset-0 z-[250] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+            <div class="bg-[#FAF7F2] w-full max-w-[320px] rounded-[35px] border-4 border-white shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-transform duration-300 max-h-[80vh]">
+                <div class="p-6 bg-white border-b-2 border-dashed border-slate-200 flex flex-col items-center shrink-0">
+                    <div class="w-full flex justify-between items-start mb-2">
+                        <p id="detail-date" class="text-xs text-slate-400 font-bold gothic-text uppercase tracking-widest">2026.05.22</p>
+                        <button onclick="closeDayDetailModal()" class="w-8 h-8 flex items-center justify-center text-slate-400 bg-slate-100 rounded-full font-bold">✕</button>
+                    </div>
+                    <div id="detail-emoji" class="text-6xl bg-[#E2F9CF] p-4 rounded-3xl mb-2 shadow-inner">🧚</div>
+                    <h3 id="detail-label" class="text-3xl font-bold italic text-slate-800 leading-none dongle-title">가뿐한 요정</h3>
+                </div>
+                <div class="flex-1 overflow-y-auto p-5 bg-[#FAF7F2] custom-scrollbar">
+                    <div class="flex justify-center mb-4">
+                        <p id="detail-total-items" class="text-xs font-bold text-[#75A47F] bg-[#E2F9CF] px-3 py-1 rounded-full gothic-text shadow-sm">총 0개의 짐이 있어요</p>
+                    </div>
+                    <div id="detail-item-list" class="grid grid-cols-3 gap-3 place-items-center pb-4"></div>
+                </div>
+                <div class="p-4 bg-white shrink-0">
+                    <button onclick="editFromDetail()" class="w-full py-4 bg-[#90A4C4] hover:bg-[#75A47F] transition-colors text-white rounded-[24px] font-bold text-2xl dongle-title active:scale-95">이 날 가방 수정하기 ✏️</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="custom-name-modal" class="absolute inset-0 z-[300] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+            <div class="bg-[#FAF7F2] w-full max-w-[280px] rounded-[35px] border-4 border-white shadow-2xl p-6 flex flex-col items-center transform scale-95 transition-transform">
+                <h3 class="text-3xl font-bold italic mb-1 text-slate-800 dongle-title">이름을 지어주세요!</h3>
+                <p class="text-[10px] text-slate-400 gothic-text mb-5">요정이 누끼 딴 짐에 이름을 적어주세요! 🧚</p>
+                
+                <div id="preview-custom-img" class="w-24 h-24 flex items-center justify-center mb-5 drop-shadow-md"></div>
+                
+                <input type="text" id="custom-name-input" placeholder="내 짐 (예: 애착인형)" class="w-full bg-white px-4 py-3 rounded-xl text-center font-bold text-sm mb-5 border-2 border-slate-100 focus:outline-none focus:border-[#90A4C4] gothic-text shadow-inner text-slate-700">
+                
+                <div class="w-full flex gap-2">
+                    <button onclick="closeCustomNameModal()" class="flex-1 py-2.5 bg-slate-200 text-slate-600 hover:bg-slate-300 rounded-[15px] font-bold text-lg dongle-title">취소</button>
+                    <button onclick="saveCustomSticker()" class="flex-1 py-2.5 bg-[#90A4C4] hover:bg-[#75A47F] text-white rounded-[15px] font-bold text-lg active:scale-95 transition-colors dongle-title">가방에 넣기 ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결과 진단 모달 -->
+        <div id="result-modal" class="absolute inset-0 z-[210] bg-slate-900/60 backdrop-blur-md hidden items-center justify-center p-6">
+            <div class="bg-white w-full max-w-sm rounded-[45px] border-[8px] border-white shadow-2xl p-8 space-y-6 scale-90 opacity-0 transition-all">
+                <div id="capture-card" class="bg-[#FAF7F2] rounded-[30px] p-6 border-2 border-dashed border-slate-200 text-center space-y-5">
+                    <div class="flex justify-between items-center px-1">
+                        <span class="text-xs text-slate-400 font-bold tracking-wider uppercase gothic-text">Fairy Diagnosis</span>
+                        <span id="card-date" class="text-xs text-slate-400 font-bold gothic-text">2026.05.22</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div id="res-emoji" class="text-8xl p-4 bg-white inline-block rounded-[35px] border-4 border-white shadow-sm">🧚</div>
+                        <h4 id="res-label" class="text-4xl font-bold italic text-slate-900 dongle-title">가뿐한 요정</h4>
+                    </div>
+                    <div class="p-5 bg-white rounded-[24px] border-2 border-[#E2F9CF]">
+                        <p id="res-comment" class="text-lg font-semibold text-[#75A47F] leading-tight break-keep gothic-text">"가방이 텅 비었어요!"</p>
+                    </div>
+                </div>
+                <button onclick="closeModalAndCalendar()" class="w-full py-4.5 bg-[#90A4C4] hover:bg-indigo-500 text-white rounded-[24px] font-bold text-xl dongle-title active:scale-95 transition-all shadow-md">달력에 기록하기 📝</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK 연동 모듈 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3kS5rZRe4_mbrXsoM_rdQ-Ea5Y-lC400",
+            authDomain: "my-bag-fairy.firebaseapp.com",
+            projectId: "my-bag-fairy",
+            storageBucket: "my-bag-fairy.firebasestorage.app",
+            messagingSenderId: "28216222415",
+            appId: "1:28216222415:web:aa70e0e6782b77b211cdba",
+            measurementId: "G-PSZ7N7L211" 
+        };
+
+        const hasValidConfig = firebaseConfig && 
+                             firebaseConfig.apiKey && 
+                             firebaseConfig.apiKey !== "" && 
+                             !firebaseConfig.apiKey.includes("YOUR_FIREBASE_CONFIG_HERE");
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isFirebaseEnabled = false;
+        let appId = firebaseConfig.appId;
+
+        if (hasValidConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                isFirebaseEnabled = true;
+
+                const initAuth = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (e) {
+                        console.warn("Firebase Auth가 아직 활성화되지 않았습니다. 로컬 스토리지 모드로 자동 전환합니다.", e);
+                        isFirebaseEnabled = false;
+                    }
+                };
+                initAuth();
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                });
+            } catch (e) {
+                console.error("Firebase Initialization Failed:", e);
+                isFirebaseEnabled = false;
+            }
+        }
+
+        window.FBDiary = {
+            async loadUser(username, pin) {
+                if (!isFirebaseEnabled || !currentUser) {
+                    const savedDb = localStorage.getItem(`bag_fairy_diary_user_${username}`);
+                    return savedDb ? JSON.parse(savedDb) : {};
+                }
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', username);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists() && docSnap.data().pin === pin) {
+                        return docSnap.data().diaryDatabase || {};
+                    }
+                } catch (e) { console.error(e); }
+                return {};
+            },
+            async checkUserExists(username) {
+                if (!isFirebaseEnabled || !currentUser) {
+                    return localStorage.getItem(`bag_fairy_diary_user_${username}`) ? true : false;
+                }
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', username);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) return { exists: true, pin: docSnap.data().pin };
+                    return { exists: false };
+                } catch (e) { console.error(e); }
+                return { exists: false };
+            },
+            async saveUser(username, pin, diaryDatabase) {
+                localStorage.setItem(`bag_fairy_diary_user_${username}`, JSON.stringify(diaryDatabase));
+                localStorage.setItem(`bag_fairy_pin_${username}`, pin);
+                if (!isFirebaseEnabled || !currentUser) return;
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', username);
+                    await setDoc(docRef, { 
+                        username: username, 
+                        pin: pin,
+                        diaryDatabase: diaryDatabase, 
+                        updated_at: new Date().toISOString() 
+                    }, { merge: true });
+                } catch (e) { console.error(e); }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedName = localStorage.getItem('bag_fairy_username');
+            const savedPin = localStorage.getItem(`bag_fairy_pin_${savedName}`);
+            if (savedName && savedPin) {
+                document.getElementById('username-input').value = savedName;
+                document.getElementById('pin-input').value = savedPin;
+                document.getElementById('landing-page').style.display = 'none';
+                loadUserDatabase(savedName, savedPin);
+            }
+        });
+    </script>
+
+    <script>
+        const REMOVE_BG_API_KEY = ""; 
+        
+        let currentItems = [];
+        let customStickers = [];
+        let currentTab = 'school';
+        let tempCustomItem = null;
+        let selectedDateKey = ""; 
+        let calendarDate = new Date(); 
+        let currentUsername = "";
+        let currentPin = "";
+        let diaryDatabase = {};
+        let isEditMode = false;
+
+        const PRESETS = {
+            school: [
+                { name: '노트북', weight: 1.5, emoji: '💻', image: "https://i.ibb.co/0pP4LCzp/laptop1.png" }, 
+                { name: '아이패드', weight: 0.6, emoji: '📱', image: "https://i.ibb.co/zWVq9vQD/ipad.png" },
+                { name: '전공책', weight: 1.2, emoji: '📚', image: "https://i.ibb.co/60knpScz/majorbook.png" },
+                { name: '필통', weight: 0.3, emoji: '✏️', image: "https://i.ibb.co/23rmF5S0/pencilcase.png" },
+                { name: '헤드폰', weight: 0.4, emoji: '🎧', image: "https://i.ibb.co/yc78739c/headphone.png" },
+                { name: '텀블러', weight: 0.8, emoji: '🥤', image: "https://i.ibb.co/Txn9sHY8/tumbler.png" },
+                { name: '노트', weight: 0.4, emoji: '📓', image: "https://i.ibb.co/y7rD8rT/note.png" },
+                { name: '이어폰', weight: 0.1, emoji: '🤍', image: "https://i.ibb.co/tpBvGQ7z/earphone.png" }
+            ],
+            daily: [
+                { name: '지갑', weight: 0.2, emoji: '👛', image: "https://i.ibb.co/N6LL9Yv8/wallet.png" },
+                { name: '파우치', weight: 0.5, emoji: '💄', image: "https://i.ibb.co/7dsQfK1M/makeup.png" },
+                { name: '우산', weight: 0.4, emoji: '⛱️', image: "https://i.ibb.co/dw0gmc11/umbrella.png" },
+                { name: '보조배터리', weight: 0.3, emoji: '🔋', image: "https://i.ibb.co/mVGZXd6n/battery1.png" },
+                { name: '안경', weight: 0.15, emoji: '👓', image: "https://i.ibb.co/ksRfHbjK/glasses.png" },
+                { name: '간식백', weight: 0.2, emoji: '🥨', image: "https://i.ibb.co/s9zQ53f3/sweety.png" },
+                { name: '티슈', weight: 0.1, emoji: '🧻', image: "https://i.ibb.co/3gvsFYS/tissue.png" },
+                { name: '머리핀', weight: 0.05, emoji: '🎀', image: "https://i.ibb.co/270KCCyW/hair.png" }
+            ]
+        };
+
+        const STRAIN_COMMENTS = {
+            0: ["가방은 사실상 등판 가리개로 쓰고 계시는군요.", "미니멀리스트라 쓰고 준비성 없음이라 읽는 법이죠.", "오늘 하루만큼은 지구 중력과 사이가 참 좋네요."],
+            1: ["사회가 요구하는 최소한의 성실함을 장착한 상태군요.", "아직 어깨가 웃고 있네요. 그 미소, 오래가길 바랄게요.", "와, 너 정말 평균을 지켰어."],
+            2: ["노트북이랑 전공책이 가방 안에서 기싸움 중이군요.", "슬슬 승모근이 자기주장을 시작하고 있네요.", "필요한 것만 챙겼는데 이렇게 많을 줄은 몰랐겠네요."],
+            3: ["어깨 전용 파스를 미리 사뒀기를 간절히 바랄게요.", "이 정도면 가방이 아니라 지옥에서 온 봇짐이네요.", "어깨소리가 안 들리나요? 불쌍한 어깨의 외마디 비명입니다..."],
+            4: ["어깨가 이미 이 몸을 떠났군요. 영적으로요.", "이건 가방이 아니라 이동식 열람실이네요.", "가방 속에 전공책 대신 '미련'을 가득 채우셨나요? 지독하시네요."]
+        };
+
+        const STRAIN = [
+            { threshold: 0.5, label: '공기 축지법', emoji: '🪶', color: '#E2F9CF' },
+            { threshold: 1.8, label: '요정 평화존', emoji: '🧚', color: '#CFF9E2' },
+            { threshold: 3.2, label: '돌덩이 수송', emoji: '🧱', color: '#FAEFC2' },
+            { threshold: 4.8, label: '승모근 화산', emoji: '🌋', color: '#F9D4CF' },
+            { threshold: Infinity, label: '척추 바바이', emoji: '☠️', color: '#E9CBD1' }
+        ];
+
+        function getRandomComment(level) {
+            const comments = STRAIN_COMMENTS[level] || STRAIN_COMMENTS[0];
+            return comments[Math.floor(Math.random() * comments.length)];
+        }
+
+        async function loadUserDatabase(username, pin) {
+            currentUsername = username;
+            currentPin = pin;
+            try {
+                if (window.FBDiary) {
+                    diaryDatabase = await window.FBDiary.loadUser(username, pin);
+                } else {
+                    const savedDb = localStorage.getItem(`bag_fairy_diary_user_${username}`);
+                    diaryDatabase = savedDb ? JSON.parse(savedDb) : {};
+                }
+                if (window.gtag) gtag('event', 'login', { method: 'Nickname', username: username });
+                
+                openEditorForDate(getTodayDateKey());
+            } catch (error) {
+                console.error("데이터베이스 불러오기 실패:", error);
+                openEditorForDate(getTodayDateKey());
+            }
+        }
+
+        async function saveUserAndNext() {
+            const inputName = document.getElementById('username-input').value.trim();
+            const inputPin = document.getElementById('pin-input').value.trim();
+            
+            if (!inputName || !inputPin) return alert("닉네임과 4자리 비밀번호(PIN)를 모두 입력해줘!");
+            if (inputPin.length !== 4) return alert("비밀번호(PIN)는 꼭 4자리로 입력해줘!");
+            
+            const startBtn = document.getElementById('start-btn');
+            startBtn.disabled = true; startBtn.innerHTML = "<span>요정에게 물어보는 중... 🧚</span>";
+
+            try {
+                const hasDiaryHelper = window.FBDiary && typeof window.FBDiary.checkUserExists === 'function';
+                let result = { exists: false };
+                
+                if (hasDiaryHelper) {
+                    result = await window.FBDiary.checkUserExists(inputName);
+                } else {
+                    const savedDb = localStorage.getItem(`bag_fairy_diary_user_${inputName}`);
+                    const savedPin = localStorage.getItem(`bag_fairy_pin_${inputName}`);
+                    result = savedDb ? { exists: true, pin: savedPin } : { exists: false };
+                }
+
+                if (result.exists) {
+                    if (result.pin !== inputPin) {
+                        alert("⚠️ 이미 사용 중인 닉네임이거나 비밀번호(PIN)가 틀렸어!");
+                        startBtn.disabled = false; startBtn.innerHTML = "<span>오늘의 가방 싸러가기 ✨</span>";
+                        return;
+                    }
+                } else {
+                    if (hasDiaryHelper) await window.FBDiary.saveUser(inputName, inputPin, {});
+                    else {
+                        localStorage.setItem(`bag_fairy_diary_user_${inputName}`, JSON.stringify({}));
+                        localStorage.setItem(`bag_fairy_pin_${inputName}`, inputPin);
+                    }
+                }
+
+                localStorage.setItem('bag_fairy_username', inputName);
+                localStorage.setItem(`bag_fairy_pin_${inputName}`, inputPin);
+                
+                document.getElementById('landing-page').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('landing-page').style.display = 'none';
+                    loadUserDatabase(inputName, inputPin);
+                }, 300);
+
+            } catch(e) {
+                alert("네트워크 통신 오류가 발생했습니다. 다시 시도해 주세요.");
+                startBtn.disabled = false; startBtn.innerHTML = "<span>오늘의 가방 싸러가기 ✨</span>";
+            }
+        }
+
+        function getTodayDateKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function goToCalendar() {
+            document.getElementById('main-app').classList.add('hidden');
+            const calView = document.getElementById('calendar-view');
+            calView.classList.remove('hidden');
+            setTimeout(() => { calView.style.opacity = '1'; }, 50);
+            renderCalendar();
+            if (window.gtag) gtag('event', 'screen_view', { app_name: 'BagFairy', screen_name: 'CalendarView' });
+        }
+        
+        function backToMainApp() {
+            document.getElementById('calendar-view').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('calendar-view').classList.add('hidden'); 
+                openEditorForDate(getTodayDateKey());
+            }, 300);
+        }
+
+        function renderCalendar() {
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+            const currentYear = calendarDate.getFullYear();
+            const currentMonth = calendarDate.getMonth();
+            document.getElementById('calendar-month-year').innerText = `${currentYear}년 ${currentMonth + 1}월`;
+
+            const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            const lastDay = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDayIndex; i++) daysContainer.appendChild(document.createElement('div'));
+
+            for (let day = 1; day <= lastDay; day++) {
+                const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const cell = document.createElement('div');
+                cell.className = "calendar-grid-cell hover:bg-slate-50 border border-slate-100 shadow-sm";
+                
+                const num = document.createElement('span');
+                num.className = "absolute top-2 left-3 font-bold text-xs text-slate-400 gothic-text";
+                num.innerText = day; cell.appendChild(num);
+
+                if (diaryDatabase[dateKey]) {
+                    const stamp = document.createElement('div');
+                    stamp.className = "w-8 h-8 rounded-full flex items-center justify-center text-xl shadow-sm animate-pop";
+                    stamp.style.backgroundColor = diaryDatabase[dateKey].status.color;
+                    stamp.innerText = diaryDatabase[dateKey].status.emoji;
+                    cell.appendChild(stamp);
+                }
+                if (dateKey === getTodayDateKey()) cell.classList.add("ring-2", "ring-[#90A4C4]");
+                cell.onclick = () => diaryDatabase[dateKey] ? openDayDetailModal(dateKey) : openEditorForDate(dateKey);
+                daysContainer.appendChild(cell);
+            }
+        }
+
+        function prevMonth() { calendarDate.setMonth(calendarDate.getMonth() - 1); renderCalendar(); }
+        function nextMonth() { calendarDate.setMonth(calendarDate.getMonth() + 1); renderCalendar(); }
+
+        function clearAllItems() {
+            if (!confirm("가방을 완전히 비울까요?")) return;
+            currentItems.forEach(item => {
+                const el = document.getElementById(`sticker-${item.id}`);
+                if (el) el.remove();
+            });
+            currentItems = [];
+            document.getElementById('empty-msg').style.display = 'flex';
+            updateStatus();
+            triggerBagJiggle();
+        }
+
+        function openEditorForDate(dateKey) {
+            selectedDateKey = dateKey;
+            document.getElementById('sticker-container').innerHTML = '';
+            currentItems = [];
+
+            if (diaryDatabase[dateKey] && diaryDatabase[dateKey].items && diaryDatabase[dateKey].items.length > 0) {
+                document.getElementById('empty-msg').style.display = 'none';
+                diaryDatabase[dateKey].items.forEach(item => addStickerToCanvas(item, item.x, item.y, true));
+            } else {
+                document.getElementById('empty-msg').style.display = 'flex';
+            }
+
+            document.getElementById('calendar-view').classList.add('hidden');
+            const mainApp = document.getElementById('main-app');
+            mainApp.classList.remove('hidden');
+            setTimeout(() => { mainApp.style.opacity = '1'; mainApp.classList.remove('pointer-events-none'); mainApp.style.transform = 'translateY(0)'; }, 50);
+            
+            switchTab('school');
+            setTimeout(() => { updateStatus(); }, 50);
+            
+            if (window.gtag) gtag('event', 'screen_view', { app_name: 'BagFairy', screen_name: 'EditorView' });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab; isEditMode = false;
+            ['school', 'daily', 'custom'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = (t === tab) 
+                    ? "flex-1 py-1.5 rounded-lg font-bold text-xs bg-[#E2F9CF] text-[#75A47F] shadow-sm transition-all gothic-text"
+                    : "flex-1 py-1.5 rounded-lg font-bold text-xs text-slate-400 transition-all gothic-text";
+            });
+            document.getElementById('custom-upload-area').className = (tab === 'custom') ? "flex shrink-0 gap-2 pt-2 border-t border-slate-100" : "hidden";
+            renderStickerList();
+        }
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('edit-mode-btn');
+            const iconPencil = document.getElementById('icon-pencil');
+            const iconCheck = document.getElementById('icon-check');
+            
+            if(isEditMode) { 
+                btn.classList.add('bg-green-50', 'border-green-300'); 
+                iconPencil.classList.add('hidden');
+                iconCheck.classList.remove('hidden');
+            } else { 
+                btn.classList.remove('bg-green-50', 'border-green-300'); 
+                iconPencil.classList.remove('hidden');
+                iconCheck.classList.add('hidden');
+            }
+            renderStickerList();
+        }
+
+        function deleteCustomSticker(idx) {
+            if(confirm("이 스티커를 정말로 삭제하시겠습니까?")) {
+                customStickers.splice(idx, 1);
+                if(customStickers.length === 0) { toggleEditMode(); }
+                renderStickerList();
+            }
+        }
+
+        function renameCustomSticker(idx) {
+            const newName = prompt("아이템의 새로운 이름을 입력하세요:", customStickers[idx].name);
+            if(newName !== null && newName.trim() !== "") {
+                customStickers[idx].name = newName.trim(); renderStickerList();
+            }
+        }
+
+        function createStickerHTML(item, sizeClass = "text-3xl") {
+            if (item.image && item.image.trim() !== "") {
+                // 💡 둥글게 잘리지 않도록 object-contain 적용
+                return `<img src="${item.image}" crossorigin="anonymous" class="w-full h-full object-contain p-1.5 sticker-die-cut" style="pointer-events:none;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="hidden ${sizeClass} sticker-die-cut" style="pointer-events:none;">${item.emoji}</span>`;
+            } else {
+                return `<span class="${sizeClass} sticker-die-cut" style="pointer-events:none;">${item.emoji}</span>`;
+            }
+        }
+
+        function renderStickerList() {
+            const list = document.getElementById('sticker-list');
+            list.innerHTML = '';
+            let items = currentTab === 'custom' ? customStickers : PRESETS[currentTab];
+            
+            const editBtn = document.getElementById('edit-mode-btn');
+            if (currentTab === 'custom' && customStickers.length > 0) { editBtn.classList.remove('hidden'); } else { editBtn.classList.add('hidden'); isEditMode = false; }
+
+            items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col items-center gap-1 w-20 shrink-0 select-none relative";
+                
+                if (isEditMode && currentTab === 'custom') {
+                    div.classList.add('edit-jiggle');
+                } else {
+                    div.classList.add('active:scale-95', 'transition-transform', 'cursor-pointer');
+                    div.onclick = (e) => {
+                        if (div.dataset.dragged === 'true') { div.dataset.dragged = 'false'; return; }
+                        addStickerToCanvas(item, 25 + Math.random() * 30, 25 + Math.random() * 30);
+                    };
+                }
+
+                const box = document.createElement('div');
+                box.className = "relative w-full aspect-square bg-[#FAF7F2] rounded-xl flex items-center justify-center shadow-sm border border-slate-100 shrink-0";
+                
+                if (isEditMode && currentTab === 'custom') {
+                    const delBadge = document.createElement('div');
+                    delBadge.className = "absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-md cursor-pointer z-20 hover:scale-110";
+                    delBadge.innerHTML = "✕";
+                    
+                    // 💡 모바일 환경에서 드래그/클릭 간섭 방어를 위한 이벤트 전파 차단
+                    delBadge.onclick = (e) => { e.stopPropagation(); deleteCustomSticker(index); };
+                    delBadge.ontouchstart = (e) => { e.stopPropagation(); };
+                    delBadge.onmousedown = (e) => { e.stopPropagation(); };
+                    box.appendChild(delBadge);
+                }
+
+                const imgWrap = document.createElement('div');
+                imgWrap.className = "w-full h-full flex items-center justify-center overflow-hidden rounded-xl";
+                if (item.isCustomImage) {
+                    // 💡 커스텀 아이템 렌더링 시 object-contain 으로 형태 유지
+                    imgWrap.innerHTML = `<img src="${item.image}" crossorigin="anonymous" class="w-[85%] h-[85%] object-contain sticker-die-cut" style="pointer-events:none;">`;
+                } else {
+                    imgWrap.innerHTML = createStickerHTML(item, "text-3xl");
+                }
+                box.appendChild(imgWrap);
+
+                const name = document.createElement('p');
+                name.className = "text-[10px] font-bold text-slate-600 w-full text-center gothic-text leading-tight select-none break-keep";
+                name.innerText = item.name;
+                // 💡 줄바꿈 허용 (최대 2줄)
+                name.style.display = "-webkit-box";
+                name.style.webkitLineClamp = "2";
+                name.style.webkitBoxOrient = "vertical";
+                name.style.overflow = "hidden";
+
+                if (isEditMode && currentTab === 'custom') {
+                    name.classList.add('bg-slate-200', 'rounded', 'px-1', 'py-0.5', 'cursor-pointer', 'hover:bg-slate-300');
+                    name.onclick = (e) => { e.stopPropagation(); renameCustomSticker(index); };
+                }
+
+                div.appendChild(box); 
+                div.appendChild(name); 
+                list.appendChild(div);
+
+                if (!isEditMode) {
+                    let ghost = null; let startX = 0, startY = 0; let hasMoved = false;
+                    const onDragStart = (e) => {
+                        hasMoved = false;
+                        const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                        startX = clientX; startY = clientY;
+                        ghost = document.createElement('div'); ghost.className = "ghost-sticker w-14 h-14"; ghost.style.left = `${clientX - 28}px`; ghost.style.top = `${clientY - 28}px`;
+                        if (item.isCustomImage) { ghost.innerHTML = `<img src="${item.image}" crossorigin="anonymous" class="w-14 h-14 object-contain sticker-die-cut" style="pointer-events:none;">`; } else { ghost.innerHTML = createStickerHTML(item, "text-5xl"); }
+                        document.body.appendChild(ghost);
+                        if (e.touches) { window.addEventListener('touchmove', onDragMove, { passive: false }); window.addEventListener('touchend', onDragEnd); } else { window.addEventListener('mousemove', onDragMove); window.addEventListener('mouseup', onDragEnd); }
+                    };
+                    const onDragMove = (e) => {
+                        if (!ghost) return;
+                        const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                        if (Math.abs(clientX - startX) > 10 || Math.abs(clientY - startY) > 10) { hasMoved = true; div.dataset.dragged = 'true'; }
+                        if (hasMoved) { e.preventDefault(); ghost.style.left = `${clientX - 28}px`; ghost.style.top = `${clientY - 28}px`; }
+                    };
+                    const onDragEnd = (e) => {
+                        if (e.touches) { window.removeEventListener('touchmove', onDragMove); window.removeEventListener('touchend', onDragEnd); } else { window.removeEventListener('mousemove', onDragMove); window.removeEventListener('mouseup', onDragEnd); }
+                        if (!ghost) return;
+                        const dropZone = document.getElementById('drop-zone'); const dropRect = dropZone.getBoundingClientRect();
+                        const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX; const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+                        if (hasMoved && clientX >= dropRect.left && clientX <= dropRect.right && clientY >= dropRect.top && clientY <= dropRect.bottom) {
+                            const dropXPercent = ((clientX - dropRect.left - 28) / dropRect.width) * 100; const dropYPercent = ((clientY - dropRect.top - 28) / dropRect.height) * 100;
+                            addStickerToCanvas(item, dropXPercent, dropYPercent);
+                        }
+                        if (ghost) { ghost.remove(); ghost = null; }
+                    };
+                    div.addEventListener('mousedown', onDragStart); div.addEventListener('touchstart', onDragStart, { passive: true });
+                }
+            });
+        }
+
+        async function handleCustomUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const buttonsArea = document.getElementById('custom-upload-area');
+            const loadingArea = document.getElementById('upload-loading');
+            
+            buttonsArea.classList.add('hidden');
+            loadingArea.classList.remove('hidden'); loadingArea.classList.add('flex');
+
+            if (REMOVE_BG_API_KEY) {
+                const formData = new FormData();
+                formData.append('size', 'auto');
+                formData.append('image_file', file);
+
+                try {
+                    const response = await fetch('https://api.remove.bg/v1.0/removebg', {
+                        method: 'POST',
+                        headers: { 'X-Api-Key': REMOVE_BG_API_KEY },
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            tempCustomItem = { name: "내 짐", weight: 0.5, emoji: '✨', image: reader.result, isCustomImage: true };
+                            finishUpload();
+                        };
+                        reader.readAsDataURL(blob);
+                        return;
+                    }
+                } catch (err) { console.error("API 통신 에러:", err); }
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                setTimeout(() => {
+                    tempCustomItem = { name: "내 짐", weight: 0.5, emoji: '✨', image: event.target.result, isCustomImage: true };
+                    finishUpload();
+                }, 1200);
+            };
+            reader.readAsDataURL(file);
+
+            function finishUpload() {
+                loadingArea.classList.add('hidden'); loadingArea.classList.remove('flex');
+                buttonsArea.classList.remove('hidden');
+                openCustomNameModal(tempCustomItem);
+            }
+        }
+
+        function openCustomNameModal(item) {
+            document.getElementById('preview-custom-img').innerHTML = item.image ? `<img src="${item.image}" crossorigin="anonymous" class="w-[85%] h-[85%] object-contain sticker-die-cut">` : `<span class="text-6xl">${item.emoji}</span>`;
+            document.getElementById('custom-name-input').value = "";
+            const modal = document.getElementById('custom-name-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-100');
+                modal.querySelector('div').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeCustomNameModal() {
+            const modal = document.getElementById('custom-name-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => { modal.classList.remove('flex'); modal.classList.add('hidden'); }, 300);
+        }
+
+        function saveCustomSticker() {
+            const name = document.getElementById('custom-name-input').value.trim() || "내 짐";
+            tempCustomItem.name = name;
+            customStickers.unshift({...tempCustomItem});
+            closeCustomNameModal();
+            setTimeout(() => renderStickerList(), 300);
+            
+            if (window.FBDiary) window.FBDiary.logEvent('add_custom_item', { item_name: name });
+        }
+
+        function addStickerToCanvas(item, xPercent, yPercent, isRecovery = false) {
+            document.getElementById('empty-msg').style.display = 'none';
+            const id = isRecovery ? item.id : Date.now();
+            const rotation = isRecovery ? item.rotation : (Math.random() * 24 - 12);
+            
+            const sticker = document.createElement('div');
+            sticker.id = `sticker-${id}`; sticker.className = "draggable-sticker animate-pop w-14 h-14";
+            sticker.style.left = `${xPercent}%`; sticker.style.top = `${yPercent}%`; sticker.style.transform = `rotate(${rotation}deg)`;
+
+            if (item.isCustomImage) { sticker.innerHTML = `<img src="${item.image}" crossorigin="anonymous" class="w-14 h-14 object-contain sticker-die-cut" style="pointer-events:none;">`; } else if (item.image) { sticker.innerHTML = `<img src="${item.image}" crossorigin="anonymous" class="w-14 h-14 object-contain sticker-die-cut" style="pointer-events:none;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="hidden text-5xl sticker-die-cut" style="pointer-events:none;">${item.emoji}</span>`; } else { sticker.innerHTML = `<span class="text-5xl select-none sticker-die-cut" style="pointer-events:none;">${item.emoji}</span>`; }
+
+            const label = document.createElement('span'); label.className = "sticker-label shadow-sm absolute -bottom-5 left-1/2 transform -translate-x-1/2";
+            label.innerText = item.name; sticker.appendChild(label);
+            document.getElementById('sticker-container').appendChild(sticker);
+
+            const canvasItem = { id, name: item.name, weight: item.weight, emoji: item.emoji || null, image: item.image || null, x: xPercent, y: yPercent, rotation, isCustomImage: item.isCustomImage || false };
+            currentItems.push(canvasItem);
+
+            if (!isRecovery) {
+                triggerBagJiggle();
+                if (window.FBDiary) window.FBDiary.logEvent('put_item_in_bag', { item_name: item.name, weight: item.weight });
+            }
+
+            let isDragging = false, isClick = true, startX, startY, initialLeft, initialTop, touchStartTime = 0;
+            const deleteAction = () => {
+                sticker.classList.add("scale-0", "transition-all", "duration-200");
+                setTimeout(() => {
+                    sticker.remove(); currentItems = currentItems.filter(i => i.id !== id); updateStatus(); triggerBagJiggle();
+                    if (currentItems.length === 0) document.getElementById('empty-msg').style.display = 'flex';
+                }, 200);
+            };
+
+            const onStart = (e) => {
+                isDragging = true; isClick = true; touchStartTime = Date.now(); sticker.classList.add('dragging');
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                startX = clientX; startY = clientY; initialLeft = sticker.offsetLeft; initialTop = sticker.offsetTop;
+            };
+            const onMove = (e) => {
+                if (!isDragging) return;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                if (Math.abs(clientX - startX) > 8 || Math.abs(clientY - startY) > 8) isClick = false;
+                if (!isClick) {
+                    let nl = initialLeft + (clientX - startX), nt = initialTop + (clientY - startY);
+                    sticker.style.left = `${nl}px`; sticker.style.top = `${nt}px`;
+                    canvasItem.x = (nl / document.getElementById('drop-zone').clientWidth) * 100; canvasItem.y = (nt / document.getElementById('drop-zone').clientHeight) * 100;
+                }
+            };
+            const onEnd = () => { if (!isDragging) return; isDragging = false; sticker.classList.remove('dragging'); const touchDuration = Date.now() - touchStartTime; if (isClick && touchDuration < 300) { deleteAction(); } else { updateStatus(); } };
+
+            sticker.addEventListener('mousedown', onStart); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd);
+            sticker.addEventListener('touchstart', onStart, { passive: true }); window.addEventListener('touchmove', onMove, { passive: true }); window.addEventListener('touchend', onEnd);
+            updateStatus();
+        }
+
+        function triggerBagJiggle() { const bag = document.getElementById('interactive-backpack-wrap'); bag.classList.remove('bag-jiggle'); void bag.offsetWidth; bag.classList.add('bag-jiggle'); }
+
+        function updateStatus() {
+            const bagWrap = document.getElementById('interactive-backpack-wrap'); const bagSvg = document.getElementById('interactive-backpack'); const bagFace = document.getElementById('bag-face'); const bagSweat = document.getElementById('bag-sweat');
+            
+            if (currentItems.length === 0) {
+                document.getElementById('status-emoji').innerText = '🧚'; document.getElementById('status-label').innerText = '가뿐한 출발';
+                document.documentElement.style.setProperty('--bag-scale', '1.0');
+                if (bagWrap) bagWrap.style.transform = 'scale(1.0)';
+                if (bagSvg) bagSvg.style.color = "rgba(129, 140, 248, 0.25)";
+                if (bagFace) {
+                    bagFace.innerHTML = `
+                        <path d="M43 68 Q45 65 47 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        <path d="M53 68 Q55 65 57 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        <path d="M48 71 Q50 74 52 71" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                    `;
+                }
+                if (bagSweat) { bagSweat.classList.remove('opacity-100'); bagSweat.classList.add('opacity-0'); }
+                return;
+            }
+            
+            const total = currentItems.reduce((sum, item) => sum + item.weight, 0);
+            const level = STRAIN.findIndex(s => total < s.threshold); const status = STRAIN[level] || STRAIN[STRAIN.length - 1];
+            document.getElementById('status-emoji').innerText = status.emoji; document.getElementById('status-label').innerText = status.label;
+            const targetScale = Math.min(1.7, 1.0 + (total * 0.12)); document.documentElement.style.setProperty('--bag-scale', targetScale.toString()); document.getElementById('interactive-backpack-wrap').style.transform = `scale(${targetScale})`;
+
+            if (bagSvg) {
+                if (level <= 1) { 
+                    bagSvg.style.color = "rgba(129, 140, 248, 0.25)"; bagFace.innerHTML = `<path d="M43 68 Q45 65 47 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M53 68 Q55 65 57 68" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M48 71 Q50 74 52 71" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+                    if (bagSweat) { bagSweat.classList.remove('opacity-100'); bagSweat.classList.add('opacity-0'); }
+                } else if (level === 2) { 
+                    bagSvg.style.color = "rgba(117, 164, 127, 0.35)"; bagFace.innerHTML = `<circle cx="45" cy="68" r="2" fill="#5c554e"/><circle cx="55" cy="68" r="2" fill="#5c554e"/><path d="M48 72 L52 72" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+                    if (bagSweat) { bagSweat.classList.remove('opacity-100'); bagSweat.classList.add('opacity-0'); }
+                } else if (level === 3) { 
+                    bagSvg.style.color = "rgba(245, 158, 11, 0.35)"; bagFace.innerHTML = `<path d="M43 67 L47 69" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round"/><path d="M57 67 L53 69" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round"/><circle cx="45" cy="70" r="1.5" fill="#5c554e"/><circle cx="55" cy="70" r="1.5" fill="#5c554e"/><path d="M48 74 Q50 72 52 74" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+                    if (bagSweat) { bagSweat.classList.remove('opacity-0'); bagSweat.classList.add('opacity-100'); }
+                } else { 
+                    bagSvg.style.color = "rgba(239, 68, 68, 0.4)"; bagFace.innerHTML = `<path d="M43 66 L47 70 M47 66 L43 70" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round"/><path d="M53 66 L57 70 M57 66 L53 70" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round"/><path d="M47 74 Q50 70 53 74" stroke="#5c554e" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+                    if (bagSweat) { bagSweat.classList.remove('opacity-0'); bagSweat.classList.add('opacity-100'); }
+                }
+            }
+        }
+
+        async function saveDiaryAndAnalyze() {
+            if (currentItems.length === 0) return alert("가방에 물건을 넣어주세요!");
+            const total = currentItems.reduce((sum, item) => sum + item.weight, 0);
+            const level = STRAIN.findIndex(s => total < s.threshold); const status = STRAIN[level] || STRAIN[STRAIN.length - 1];
+
+            diaryDatabase[selectedDateKey] = { items: [...currentItems], status };
+
+            if (window.FBDiary) {
+                await window.FBDiary.saveUser(currentUsername, currentPin, diaryDatabase);
+            } else {
+                localStorage.setItem(`bag_fairy_diary_user_${currentUsername}`, JSON.stringify(diaryDatabase));
+            }
+
+            document.getElementById('res-emoji').innerText = status.emoji; document.getElementById('res-label').innerText = status.label; document.getElementById('res-comment').innerText = `"${getRandomComment(level)}"`; document.getElementById('card-date').innerText = selectedDateKey.replace(/-/g, '.');
+
+            const modal = document.getElementById('result-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+            setTimeout(() => { modal.querySelector('div').style.opacity = '1'; modal.querySelector('div').style.transform = 'scale(1)'; }, 50);
+            
+            if (window.gtag) gtag('event', 'complete_diagnosis', { total_weight: total, strain_level: status.label });
+        }
+
+        function openDayDetailModal(dateKey) {
+            selectedDateKey = dateKey; const data = diaryDatabase[dateKey];
+            document.getElementById('detail-date').innerText = dateKey; document.getElementById('detail-emoji').innerText = data.status.emoji; document.getElementById('detail-emoji').style.backgroundColor = data.status.color; document.getElementById('detail-label').innerText = data.status.label;
+            const list = document.getElementById('detail-item-list'); list.innerHTML = '';
+            data.items.forEach(item => {
+                const div = document.createElement('div'); div.className = "flex flex-col items-center gap-1 w-full";
+                let visualEl = item.image ? `<img src="${item.image}" crossorigin="anonymous" class="w-10 h-10 object-contain sticker-die-cut">` : `<span class="sticker-die-cut text-2xl">${item.emoji}</span>`;
+                div.innerHTML = `<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 overflow-hidden">${visualEl}</div><p class="text-[10px] text-center font-bold text-slate-500 truncate w-full">${item.name}</p>`;
+                list.appendChild(div);
+            });
+            const modal = document.getElementById('day-detail-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+            setTimeout(() => { modal.style.opacity = '1'; modal.querySelector('div').style.transform = 'scale(1)'; }, 10);
+        }
+
+        function closeDayDetailModal() { const modal = document.getElementById('day-detail-modal'); modal.style.opacity = '0'; setTimeout(() => { modal.classList.remove('flex'); modal.classList.add('hidden'); }, 300); }
+        function editFromDetail() { closeDayDetailModal(); setTimeout(() => openEditorForDate(selectedDateKey), 300); }
+        function closeModalAndCalendar() { document.getElementById('result-modal').classList.add('hidden'); goToCalendar(); }
+    </script>
+</body>
+</html>
